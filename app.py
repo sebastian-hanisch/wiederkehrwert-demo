@@ -65,7 +65,7 @@ st.markdown(
     """
 Die **Wiederkehrperiode** eines 100-Jahres-Werts ist ein **Mittel, keine Frist**: T sagt, wie oft ein Pegel im Mittel überschritten wird, nicht wann. Wird der Pegel aus
 einer Reihe von Jahresmaxima **geschätzt**, ist er keine feste Zahl, sondern eine Zufallsgröße mit **Streuband**, und ein nominell 95-%-**Konfidenzintervall** hält sein Versprechen bei kurzen Reihen oft nicht. Diese Demo zeigt
-das an ausgedachten Blöcken, mit **Zähleinheit** an jeder Zahl (Läufe, Reihen, Blöcke, Jahre; ein Block ist ein Jahr). Unten stehen vier Experimente, dann **🚧 Wo die Annahmen enden**
+das an ausgedachten Blöcken, mit **Zähleinheit** an jeder Zahl (Läufe, Reihen, Blöcke, Jahre; ein Block ist ein Jahr, bei Vehikel B ein Tag). Unten stehen vier Experimente, dann **🚧 Wo die Annahmen enden**
 und der Expander **📐 Mathematische Formulierung**. Wer die Frage zuerst ohne Fachbegriffe verstehen will, öffnet „💬 In einfachen Worten“.
 """
 )
@@ -286,10 +286,10 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Die Blöcke sind ausgedacht** (GEV direkt, Exponential und Normal aus 365 Tageswerten, Vehikel B aus 100 Containern) | Es gibt keine reale Reihe, an der das Gezeigte geprüft ist; die Zahlen sagen nichts über einen echten Betrieb. | - |
-| **Unabhängige, gleich verteilte Jahre** (iid, stationär) | Bei Abhängigkeit (θ < 1) ist die Wiederkehrperiode clusterweise zu lesen, bei Trend gilt „Risiko in n Jahren ≠ Wiederkehrwert“. Hier nicht gemessen. | - |
+| **Unabhängige, gleich verteilte Jahre** (iid, stationär) | Bei Trend gelten Wiederkehrperiode und Wiederkehrwert in diesem Sinn nicht (Rootzén/Katz 2013). Abhängigkeit zwischen den Blöcken und Trend sind hier nicht gemessen. | - |
 | **Maximum Likelihood mit ξ ≥ −1** | Für ξ < −1 ist die Likelihood unbeschränkt (darum die Nebenbedingung). Klebt ξ̂ an dieser Grenze, ist die Anpassung unbrauchbar; die App meldet es unter dem Diagramm von Experiment 2. | - |
 | **Drei Intervallvarianten** (Delta mit beobachteter Information, Profil, parametrischer Perzentil-Bootstrap B = 199) | „Delta unterdeckt“ gilt für diese Delta-Variante, nicht für die Methodenklasse; BCa, Bootstrap-t und nichtparametrischer Bootstrap sind nicht gemessen. | - |
-| **Blöcke gelten als bekannt** (Blockgröße ein Jahr) | Die Wahl der Blockgröße ist hier nicht Thema. | - |
+| **Blöcke gelten als bekannt** (Blockgröße ein Jahr, bei Vehikel B ein Tag) | Die Wahl der Blockgröße ist hier nicht Thema. | - |
 | **Intervalle für Pegel aus Schwellenmodellen** | Nicht gemessen (nur Blockweg). | - |
 """
 )
@@ -300,7 +300,7 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wiederkehrwert-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind $m$ unabhängige Jahresmaxima $x_1,\dots,x_m$ (ein Block ist ein Jahr). Gesucht ist der Pegel $x_T$ zur Überschreitungswahrscheinlichkeit $p=1/T$ je Jahr und ein Intervall dafür.
+**Lesehilfe.** Gegeben sind $m$ unabhängige Jahresmaxima $x_1,\dots,x_m$ (ein Block ist ein Jahr; bei Vehikel B ist ein Block ein Tag, dort zählen die Angaben in Jahren Tage). Gesucht ist der Pegel $x_T$ zur Überschreitungswahrscheinlichkeit $p=1/T$ je Jahr und ein Intervall dafür.
 
 | Symbol | Bedeutung |
 |---|---|
@@ -320,23 +320,23 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Gegeben:** $m$ unabhängige Jahresmaxima $x_1,\dots,x_m$ (ein Block = ein Jahr). **Gesucht:** der Pegel $x_T$ zur Überschreitungswahrscheinlichkeit $p=1/T$ je Jahr und ein Intervall dafür.
+**Gegeben:** $m$ unabhängige Blockmaxima $x_1,\dots,x_m$ (ein Block = ein Jahr; bei Vehikel B ist ein Block ein Tag, dort zählen die Angaben in Jahren Tage). **Gesucht:** der Pegel $x_T$ zur Überschreitungswahrscheinlichkeit $p=1/T$ je Jahr und ein Intervall dafür.
 
 | Symbol | Bedeutung |
 |---|---|
 | $\mu,\ \sigma>0,\ \xi$ | Ort, Skala und Form der GEV (ξ > 0 Fréchet-Typ, ξ = 0 Gumbel, ξ < 0 Weibull-Typ mit endlichem Rand) |
 | $T,\ p=1/T$ | Wiederkehrperiode (Mittel der Wartezeit) und Überschreitungswahrscheinlichkeit je Jahr |
-| $x_T$ | Pegel (Wiederkehrwert, englisch Return Level): $G(x_T)=1-1/T$ |
+| $x_T$ | Pegel (Wiederkehrwert, englisch Return Level): $F_{\mathrm{Block}}(x_T)=1-1/T$, $F_{\mathrm{Block}}$ Verteilungsfunktion eines Blockmaximums |
 | $m,\ N$ | Länge der Reihe in Jahren, Nutzungsdauer in Jahren |
 | $\ell(\theta)$ | Log-Likelihood, $\theta=(\mu,\ln\sigma,\xi)$ |
 
-**Pegel (Coles Gl. 3.4):** mit $y_p=-\ln(1-p)$ ist $x_T=\mu+\sigma\,\dfrac{y_p^{-\xi}-1}{\xi}$ und für $\xi=0$: $x_T=\mu-\sigma\ln y_p$. (`scipy.stats.genextreme` hat $c=-\xi$.)
+**Pegel (Gilleland/Katz 2016, Gl. 4):** mit $y_p=-\ln(1-p)$ ist $x_T=\mu+\sigma\,\dfrac{y_p^{-\xi}-1}{\xi}$ und für $\xi=0$: $x_T=\mu-\sigma\ln y_p$. (Bei Gilleland/Katz heißt der Kehrwert $1/y_p$ so. `scipy.stats.genextreme` hat $c=-\xi$.)
 
 **Wartezeit:** Jahre sind unabhängig mit Überschreitungswahrscheinlichkeit $p=1/T$. Dann ist die Wartezeit $W$ geometrisch, $P(W\le n)=1-(1-1/T)^n$, $E[W]=T$, und das größte von $m$ Jahren erreicht den Pegel mit $1-(1-1/T)^m$, für jede stetige Verteilung der Jahre (unabhängige, gleich verteilte Jahre). Für $T=100$, $n=100$ sind das $63{,}4\ \%$ (Grenzwert $1-1/e=63{,}2\ \%$).
 
-**Delta-Intervall (Gl. 3.11):** $\hat x_T\pm 1{,}96\sqrt{\nabla x_T^\top\, H^{-1}\,\nabla x_T}$ mit der beobachteten Information $H=-\nabla^2\ell(\hat\theta)$ (numerisch).
+**Delta-Intervall:** $\hat x_T\pm 1{,}96\sqrt{\nabla x_T^\top\, H^{-1}\,\nabla x_T}$ mit der beobachteten Information $H=-\nabla^2\ell(\hat\theta)$ (numerisch).
 
-**Profil-Likelihood-Intervall (Gl. 3.12):** alle $z$, für die $D(z)=2\bigl(\ell(\hat\theta)-\max_{\sigma,\xi}\ell(\theta\mid x_T=z)\bigr)\le\chi^2_{1;0{,}95}=3{,}8415$ gilt; dabei folgt $\mu$ aus $z$, $\sigma$ und $\xi$.
+**Profil-Likelihood-Intervall:** alle $z$, für die $D(z)=2\bigl(\ell(\hat\theta)-\max_{\sigma,\xi}\ell(\theta\mid x_T=z)\bigr)\le\chi^2_{1;0{,}95}=3{,}8415$ gilt; dabei folgt $\mu$ aus $z$, $\sigma$ und $\xi$.
 
 **Perzentil-Bootstrap:** $B=199$ Anpassungen an Stichproben aus der angepassten GEV; das Intervall sind das 2,5- und das 97,5-%-Quantil der $B$ Pegel (keine BCa-Korrektur).
 
@@ -344,7 +344,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Das Modell ist vollständig für diese Demo:** die Blöcke sind unabhängig und gleich verteilt, die Anpassung ist Maximum Likelihood mit $\xi\ge-1$, die Intervalle sind die drei genannten Varianten. **Nicht enthalten:** abhängige Blöcke, Trend, Schwellenmodelle, andere Niveaus als 95 %.
 
-**Literatur** (Stufen siehe README): Coles 2001; Embrechts, Klüppelberg, Mikosch 1997, 6.2.4 und 8.1.5.
+**Literatur** (gelesene Stellen siehe README): Gilleland, Katz (2016), extRemes, Journal of Statistical Software (Pegel-Formel, Intervallarten); Rootzén, Katz (2013), Design Life Level (Wiederkehrperiode und Risiko über die Nutzungsdauer, Delta-Methode).
         """
     )
 

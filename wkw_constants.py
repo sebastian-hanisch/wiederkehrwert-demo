@@ -1,6 +1,6 @@
 """Konstanten: Regler-Grenzen, feste Annahmen, Farben und Presets.
 
-Alle Blöcke sind ausgedacht (kein Echtdatenbezug). Ein Block ist ein Jahr; „Pegel“ ist der Wiederkehrwert; T ist die Wiederkehrperiode (ein Mittel, keine Frist)."""
+Alle Blöcke sind ausgedacht (kein Echtdatenbezug). Ein Block ist ein Jahr (bei Vehikel B ein Tag); „Pegel“ ist der Wiederkehrwert; T ist die Wiederkehrperiode (ein Mittel, keine Frist)."""
 
 # --- Regler ---------------------------------------------------------------------------------------------------------------------------------
 T_MIN, T_MAX, DEFAULT_T = 2, 1000, 100

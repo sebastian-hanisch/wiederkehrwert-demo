@@ -60,7 +60,7 @@ def test_h2_reihe_von_50_jahren_und_jahre_fuer_sicherheit():
 
 
 def test_h2_sicherheit_ueber_nutzungsdauer_deich_beispiel():
-    """EKM-Rechnung (Zahlen des Buchs nicht übernommen): Sicherheit 95 % in 50 Jahren verlangt T = 975,3; in 100 Jahren 1 950,1."""
+    """Eigene Rechnung: Sicherheit 95 % in 50 Jahren verlangt T = 975,3; in 100 Jahren 1 950,1."""
     assert RL.T_fuer_sicherheit(0.95, 50) == pytest.approx(975.3, abs=0.05)
     assert RL.T_fuer_sicherheit(0.95, 100) == pytest.approx(1950.1, abs=0.05)
     assert 1.0 / RL.T_fuer_sicherheit(0.95, 50) == pytest.approx(1 - 0.95 ** (1 / 50), rel=1e-12)

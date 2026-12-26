@@ -115,14 +115,9 @@
  },
  "quellen": [
   {
-   "kurz": "Coles 2001",
+   "kurz": "Gilleland/Katz 2016 (extRemes 2.0), Gl. 4 und Abschnitt 2.3",
    "stufe": "W",
-   "inhalt": "Pegel-Formel (Gl. 3.4), Delta-Methode (Gl. 3.11), Profil-Likelihood (Gl. 3.12): Gleichungen und Befunde nur in eigenen Worten"
-  },
-  {
-   "kurz": "Embrechts/Klüppelberg/Mikosch 1997, 6.2.4, Bsp. 6.2.19, 8.1.5",
-   "stufe": "W",
-   "inhalt": "Wiederkehrperiode als Mittel der Wartezeit, 475-Jahres-Beispiel, Deich-Beispiel (Zahlen des Buchs nicht übernommen)"
+   "inhalt": "Pegel-Formel der GEV; Intervallarten Normalnäherung (Delta-Methode), Profil-Likelihood, parametrischer Bootstrap"
   },
   {
    "kurz": "Huang/Nychka/Zhang, arXiv 1802.09387, Tabelle 1",
@@ -131,23 +126,18 @@
   },
   {
    "kurz": "Huang u. a., arXiv 1512.08775",
-   "stufe": "A",
+   "stufe": "W",
    "inhalt": "Warnzeichen: Reihe so lang wie die Wiederkehrperiode oder kürzer"
   },
   {
-   "kurz": "genEVA (Buriticá u. a.), arXiv 2401.14910",
-   "stufe": "S",
-   "inhalt": "nominell 50-%-Bootstrap-Intervalle deckten etwa 30 % (Quantilregression, anderes Problem); nach Zusammenfassung, ungeprüft"
-  },
-  {
-   "kurz": "Rootzén/Katz",
+   "kurz": "genEVA (Buriticá u. a.), arXiv 2401.14910, Abschnitte 2.3.3 und 2.3.4",
    "stufe": "W",
-   "inhalt": "Wiederkehrperiode gegen Risiko über die Nutzungsdauer"
+   "inhalt": "semi-parametrische 50-%-Bootstrap-Intervalle um eine neuronale Extremquantil-Regression deckten auf den Testdaten 30 % (anderes Problem)"
   },
   {
-   "kurz": "Smith 1985; Hosking/Wallis; Fisher/Tippett",
-   "stufe": "nicht gelesen",
-   "inhalt": "in dieser Demo nicht zitiert (Smith 1985 nur als Suchtreffer für die Bedingung ξ ≥ -1)"
+   "kurz": "Rootzén/Katz 2013, Abschnitt 2 und Anhang A",
+   "stufe": "W",
+   "inhalt": "Wiederkehrperiode als erwartete Wartezeit, Risiko über die Nutzungsdauer, Begriffe gelten nur im stationären Fall; Delta-Methode"
   }
  ]
 }

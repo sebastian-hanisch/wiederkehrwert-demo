@@ -2,7 +2,7 @@
 
 Aufruf (aus dem Demo-Ordner): python tools/wkw_make_reference.py          schreibt die Datei
                               python tools/wkw_make_reference.py --check   rechnet neu und vergleicht (exakte Zahlen gleich, Gleitkomma auf 1e-12 relativ)
-Stufen der Quellen: W = Wortlaut gelesen, A = nur Abstract, S = Suchtreffer / Zusammenfassung, R = eigene Rechnung."""
+Quellen mit Stufe W = Wortlaut der genannten Stelle gelesen."""
 
 import argparse
 import json
@@ -35,13 +35,11 @@ def erzeuge() -> dict:
         "gumbel_fehlerband_sigma": {str(m): list(RL.gumbel_fehler_band(m)) for m in (5, 10, 20, 50, 500)},
     }
     quellen = [
-        {"kurz": "Coles 2001", "stufe": "W", "inhalt": "Pegel-Formel (Gl. 3.4), Delta-Methode (Gl. 3.11), Profil-Likelihood (Gl. 3.12): Gleichungen und Befunde nur in eigenen Worten"},
-        {"kurz": "Embrechts/Klüppelberg/Mikosch 1997, 6.2.4, Bsp. 6.2.19, 8.1.5", "stufe": "W", "inhalt": "Wiederkehrperiode als Mittel der Wartezeit, 475-Jahres-Beispiel, Deich-Beispiel (Zahlen des Buchs nicht übernommen)"},
+        {"kurz": "Gilleland/Katz 2016 (extRemes 2.0), Gl. 4 und Abschnitt 2.3", "stufe": "W", "inhalt": "Pegel-Formel der GEV; Intervallarten Normalnäherung (Delta-Methode), Profil-Likelihood, parametrischer Bootstrap"},
         {"kurz": "Huang/Nychka/Zhang, arXiv 1802.09387, Tabelle 1", "stufe": "W", "inhalt": "GPD an Überschreitungen, nominell 90 %, anderes Verfahren und Niveau, hier nicht nachgerechnet: Delta 0,63 / 0,74 / 0,77 und Profil 0,80 / 0,84 / 0,82 für den 25-, 50-, 100-Jahres-Wert"},
-        {"kurz": "Huang u. a., arXiv 1512.08775", "stufe": "A", "inhalt": "Warnzeichen: Reihe so lang wie die Wiederkehrperiode oder kürzer"},
-        {"kurz": "genEVA (Buriticá u. a.), arXiv 2401.14910", "stufe": "S", "inhalt": "nominell 50-%-Bootstrap-Intervalle deckten etwa 30 % (Quantilregression, anderes Problem); nach Zusammenfassung, ungeprüft"},
-        {"kurz": "Rootzén/Katz", "stufe": "W", "inhalt": "Wiederkehrperiode gegen Risiko über die Nutzungsdauer"},
-        {"kurz": "Smith 1985; Hosking/Wallis; Fisher/Tippett", "stufe": "nicht gelesen", "inhalt": "in dieser Demo nicht zitiert (Smith 1985 nur als Suchtreffer für die Bedingung ξ ≥ -1)"},
+        {"kurz": "Huang u. a., arXiv 1512.08775", "stufe": "W", "inhalt": "Warnzeichen: Reihe so lang wie die Wiederkehrperiode oder kürzer"},
+        {"kurz": "genEVA (Buriticá u. a.), arXiv 2401.14910, Abschnitte 2.3.3 und 2.3.4", "stufe": "W", "inhalt": "semi-parametrische 50-%-Bootstrap-Intervalle um eine neuronale Extremquantil-Regression deckten auf den Testdaten 30 % (anderes Problem)"},
+        {"kurz": "Rootzén/Katz 2013, Abschnitt 2 und Anhang A", "stufe": "W", "inhalt": "Wiederkehrperiode als erwartete Wartezeit, Risiko über die Nutzungsdauer, Begriffe gelten nur im stationären Fall; Delta-Methode"},
     ]
     return {"meta": {"beschreibung": "Exakte Tabellen (ohne Zufall) und Quellen mit Stufe", "quelle": "tools/wkw_make_reference.py", "stand": STAND}, "exakt": exakt, "quellen": quellen}
 

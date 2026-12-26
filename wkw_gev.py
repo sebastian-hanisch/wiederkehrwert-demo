@@ -5,8 +5,8 @@ Vorzeichen der Linie: ξ > 0 Fréchet-Typ, ξ = 0 Gumbel, ξ < 0 Weibull-Typ. ML
 Parametrisierung der Optimierung: θ = (μ, ln σ, ξ), gerechnet an standardisierten Daten (Mittel 0, Standardabweichung 1), zurückgerechnet auf die Einheit der Daten.
 
 Die drei Intervalle (alle nominell 95 %):
-* Delta: beobachtete Information (numerische Hesse-Matrix von -ln L), symmetrisch um den Schätzwert (Coles 2001, Gl. 3.11 in eigenen Worten).
-* Profil-Likelihood: alle Pegel z, deren Profil-Devianz höchstens χ²(1; 0,95) = 3,8415 ist (Umparametrisierung μ(z, σ, ξ), Coles Gl. 3.12 in eigenen Worten).
+* Delta: beobachtete Information (numerische Hesse-Matrix von -ln L), symmetrisch um den Schätzwert (Delta-Methode; vgl. Rootzén/Katz 2013, Anhang A).
+* Profil-Likelihood: alle Pegel z, deren Profil-Devianz höchstens χ²(1; 0,95) = 3,8415 ist (Umparametrisierung μ(z, σ, ξ); Profil-Likelihood als Intervallart wie in Gilleland/Katz 2016, Abschnitt 2.3).
 * Bootstrap: B Anpassungen an Stichproben aus der angepassten GEV (parametrisch), Perzentilintervall; keine BCa- oder Studentisierungs-Korrektur."""
 
 import math
@@ -43,7 +43,7 @@ def nll(theta, x) -> float:
 
 
 def l_momente_start(x):
-    """Startwerte (μ, σ, ξ) aus den L-Momenten der Stichprobe (Näherung von Hosking, Wallis und Wood nach k = 7,8590 c + 2,9554 c²; ξ = -k)."""
+    """Startwerte (μ, σ, ξ) aus den L-Momenten der Stichprobe (Näherung von Hosking, Wallis und Wood nach k = 7,8590 c + 2,9554 c², so bei Kinsvater u. a. 2017, arXiv 1701.06455, Gl. 19; ξ = -k)."""
     xs = np.sort(np.asarray(x, float))
     n = xs.size
     j = np.arange(1, n + 1)

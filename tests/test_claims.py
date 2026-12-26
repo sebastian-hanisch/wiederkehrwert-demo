@@ -163,7 +163,7 @@ def test_jede_zahl_der_readme_ist_belegt():
 
 
 def test_ekm_475_jahre_beispiel():
-    """EKM Bsp. 6.2.19: P(L <= 50) = 0,1 gilt für T = 475,06 (T aus 1 - (1 - 1/T)^50 = 0,1)."""
+    """P(L <= 50) = 0,1 gilt für T = 475,06 (T aus 1 - (1 - 1/T)^50 = 0,1)."""
     import wkw_returnlevel as RL
     T = 1.0 / (-((0.9) ** (1 / 50) - 1))
     assert T == pytest.approx(475.06, abs=0.01)
